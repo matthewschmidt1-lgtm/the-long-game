@@ -24,28 +24,6 @@
   var round5 = function (n) { return Math.round(n / 5) * 5; };
   var pct1 = function (r) { return (r * 100).toFixed(1).replace(/\.0$/, "") + "%"; };
 
-  /* ================= Journey (stored on this device only) ================= */
-  var KEY = "lg-journey", journey = {};
-  try { journey = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { journey = {}; }
-  function saveJourney() { try { localStorage.setItem(KEY, JSON.stringify(journey)); } catch (e) { /* private mode: progress lasts for this visit */ } }
-  function drawJourney() {
-    var n = LG.journey.filter(function (j) { return journey[j.view]; }).length;
-    $$("[data-mark]").forEach(function (m) {
-      var on = !!journey[m.dataset.mark];
-      m.classList.toggle("on", on); m.setAttribute("aria-label", on ? "Completed" : ""); m.textContent = on ? "✓" : "";
-    });
-    $("#jFill").style.width = (n / LG.journey.length * 100) + "%";
-    $("#jText").textContent = n === 0 ? "Five stages. About a minute each. Each builds on the last."
-      : n === LG.journey.length ? "All five stages complete. The habits are yours to keep."
-      : n + " of 5 stages complete.";
-    $$("[data-challenge]").forEach(function (el) {
-      var i = LG.journey.map(function (j) { return j.view; }).indexOf(el.dataset.challenge), j = LG.journey[i], done = !!journey[j.view];
-      el.innerHTML = '<div class="challenge' + (done ? " done" : "") + '"><p class="eyebrow">' + (done ? "Stage " + (i + 1) + " of 5 complete" : "Before you go on &middot; a challenge") + '</p><p class="ch-t">' + esc(j.challenge) + "</p>" +
-        (done ? '<p class="quiet">Marked on your journey. <button type="button" class="linkbtn">Undo</button></p>' : '<button type="button" class="btn">I will try this</button>') + "</div>";
-      $("button", el).addEventListener("click", function () { journey[j.view] = !done; saveJourney(); drawJourney(); });
-    });
-  }
-
   /* ================= Router ================= */
   var views = $$(".view");
   var names = views.map(function (v) { return v.dataset.view; });
@@ -53,13 +31,20 @@
 
   function route() {
     var h = location.hash || "#/home";
+    var open = document.getElementById("qSheet");
+    if (open.open) open.close();
     if (h.indexOf("#/") !== 0) { if (!current) show("home", true); return; }
     var parts = h.slice(2).split("/");
     var name = names.indexOf(parts[0]) >= 0 ? parts[0] : "home";
     show(name);
     if (name === "library" && parts[1]) openQuote(parts[1]);
     if (name === "question") drawQuestion(parts[1]);
+    if ((name === "story" || name === "adventures") && parts[1]) {
+      var target = document.getElementById((name === "story" ? "s-" : "a-") + parts[1]);
+      if (target) jump(target, 110);
+    }
   }
+  function jump(el, offset) { window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - offset, behavior: "auto" }); }
   function show(name, keepScroll) {
     if (menu.open) menu.close();
     if (current === name) { if (!keepScroll) window.scrollTo(0, 0); return; }
@@ -83,20 +68,22 @@
   LG.quotes.forEach(function (q) { quoteById[q.id] = q; });
   var byline = function (q) { return q.who + (q.year ? ", " + q.year : ""); };
 
+  function openSheet(html) {
+    $("#qSheetBody").innerHTML = html;
+    $$("#qSheetBody a").forEach(function (a) { a.addEventListener("click", function () { sheet.close(); }); });
+    if (!sheet.open) sheet.showModal();
+    sheet.scrollTop = 0;
+  }
   function openQuote(id) {
     var q = quoteById[id];
     if (!q) return;
-    $("#qSheetBody").innerHTML =
-      '<p class="eyebrow">A verified quotation</p><p class="big" id="qSheetText">' + esc(q.text) + "</p>" +
+    openSheet('<p class="eyebrow">A verified quotation</p><p class="big" id="qSheetText">' + esc(q.text) + "</p>" +
       '<p class="by">' + esc(q.who) + "</p>" +
       '<p class="src">' + esc(q.source) + "</p>" +
-      "<dl><dt>Where it comes from</dt><dd>" + esc(q.context) + "</dd>" +
-      "<dt>The principle &middot; our reading</dt><dd>" + esc(q.principle) + "</dd>" +
-      "<dt>Try it today</dt><dd>" + esc(q.today) + "</dd></dl>" +
-      '<a class="btn" href="#/' + q.link.view + '">' + esc(q.link.label) + "</a>";
-    $("#qSheetBody a").addEventListener("click", function () { sheet.close(); });
-    if (!sheet.open) sheet.showModal();
-    sheet.scrollTop = 0;
+      "<dl><dt>Where and when</dt><dd>" + esc(q.context) + "</dd>" +
+      "<dt>The lesson &middot; our reading</dt><dd>" + esc(q.principle) + "</dd>" +
+      "<dt>Something to try</dt><dd>" + esc(q.today) + "</dd></dl>" +
+      '<a class="btn" href="#/' + q.link.to + '">' + esc(q.link.label) + "</a>");
   }
   $("#qClose").addEventListener("click", function () { sheet.close(); });
   sheet.addEventListener("click", function (e) { if (e.target === sheet) sheet.close(); });
@@ -104,9 +91,26 @@
   $$("[data-quote]").forEach(function (el) {
     var q = quoteById[el.dataset.quote];
     if (!q) return;
-    el.innerHTML = '<button class="qcard" type="button"><p>' + esc(q.text) + "</p><span>" + esc(byline(q)) + " &middot; Open in the library</span></button>";
+    el.innerHTML = '<button class="qcard" type="button"><p>' + esc(q.text) + "</p><span>" + esc(byline(q)) + " &middot; Where it comes from</span></button>";
     el.firstChild.addEventListener("click", function () { openQuote(q.id); });
   });
+  function quoteCard(id) {
+    var q = quoteById[id];
+    return q ? '<button class="qcard inline" type="button" data-q="' + q.id + '"><p>' + esc(q.text) + "</p><span>" + esc(byline(q)) + " &middot; Where it comes from</span></button>" : "";
+  }
+  function wireQuotes(root) { $$("[data-q]", root).forEach(function (b) { b.addEventListener("click", function () { openQuote(b.dataset.q); }); }); }
+  function figure(im, year) {
+    var src = commons(im.file);
+    var pic = im.zoom ? '<div class="ch-img zoom" role="img" aria-label="' + esc(im.alt) + '" style="background-image:url(&quot;' + src + '&quot;)"></div>'
+      : '<img class="ch-img' + (im.chart ? " chart" : "") + '" loading="lazy" alt="' + esc(im.alt) + '" src="' + src + '"' + (im.pos ? ' style="object-position:' + im.pos + '"' : "") + ">";
+    return '<figure class="ch-fig">' + pic + '<span class="ch-year">' + esc(year) + "</span></figure>";
+  }
+  function rail(el, labels, prefix) {
+    el.innerHTML = labels.map(function (l, i) { return '<button type="button" data-i="' + i + '">' + esc(l) + "</button>"; }).join("");
+    el.addEventListener("click", function (e) {
+      var b = e.target.closest("button"); if (b) jump(document.getElementById(prefix + b.dataset.i), 104);
+    });
+  }
 
   /* ================= Home ================= */
   var commons = function (file, w) { return "https://commons.wikimedia.org/wiki/Special:FilePath/" + encodeURIComponent(file.replace(/ /g, "_")) + "?width=" + (w || 960); };
@@ -174,7 +178,7 @@
     var intros = [
       "Start with what any customer could tell you.",
       "Now the economics. One number at a time.",
-      "High profits attract imitators. Guess how well each defense holds, then tap to check.",
+      "High profits attract imitators. Here are its defenses. Open each one.",
       "A good business can still be run badly. Meet the owner.",
       ""
     ];
@@ -193,7 +197,7 @@
           var open = seen["m" + i], pips = "";
           for (var p = 1; p <= 3; p++) pips += '<i class="' + (p <= x.level ? "on" : "") + '"></i>';
           return '<button type="button" class="moat-row' + (open ? " open" : "") + '" data-i="' + i + '" aria-expanded="' + !!open + '"><span class="moat-k">' + esc(x.k) + "</span>" +
-            (open ? '<span class="pips" aria-hidden="true">' + pips + '</span><span class="moat-l">' + B.levels[x.level] + '</span><span class="moat-a">' + esc(x.a) + "</span>" : '<span class="moat-l quiet">Tap to check</span>') + "</button>";
+            (open ? '<span class="pips" aria-hidden="true">' + pips + '</span><span class="moat-l">' + B.levels[x.level] + '</span><span class="moat-a">' + esc(x.a) + "</span>" : '<span class="moat-l quiet">Open</span>') + "</button>";
         }).join("") + "</div>" + '<p class="note">' + esc(B.threat) + "</p>" + (all ? '<div class="verdict view"><strong>Our reading</strong>' + esc(B.moatVerdict) + "</div>" : "");
       }
       if (stage === 3) return clues(B.management, "mg");
@@ -207,14 +211,14 @@
         '<div class="choices"><button type="button" class="choice solid" id="bzGo">Make this offer</button><button type="button" class="choice" id="bzWalk">Walk away</button></div>' +
         (further ? '<p class="note view">' + esc(B.further) + "</p>" : '<button type="button" class="linkbtn block" id="bzMore">Investigate further first</button>');
       if (result) h += '<div class="verdict view ' + result.cls + '"><strong>' + result.title + "</strong>" + result.text + "</div>" +
-        (result.end ? '<a class="btn wide" href="#/value">Next: what is it really worth?</a><p class="fineprint">The outcomes assume ten years of ownership, then a sale at 15 times cash if things go well and 11 times if they do not. All of it is invented, like the bakery.</p>' : "");
+        (result.end ? '<a class="btn wide" href="#/value">What is it really worth?</a><p class="fineprint">The outcomes assume ten years of ownership, then a sale at 15 times cash if things go well and 11 times if they do not. All of it is invented, like the bakery.</p>' : "");
       return h;
     }
 
     function draw(scroll) {
-      box.innerHTML = '<div class="panel dossier"><p class="step">A dossier &middot; fictional company</p><h2>' + esc(B.name) + '</h2><p class="kind">' + esc(B.tag) + "</p>" +
+      box.innerHTML = '<div class="panel dossier"><p class="step">A dossier &middot; invented company</p><h2>' + esc(B.name) + '</h2><p class="kind">' + esc(B.tag) + "</p>" +
         '<div class="dots">' + titles.map(function (_, i) { return '<i class="' + (i <= stage ? "on" : "") + '"></i>'; }).join("") + "</div>" +
-        '<p class="num">Step ' + (stage + 1) + " of 5 &middot; " + titles[stage] + "</p>" + (intros[stage] ? '<p class="intro">' + intros[stage] + "</p>" : "") +
+        '<p class="num">' + titles[stage] + "</p>" + (intros[stage] ? '<p class="intro">' + intros[stage] + "</p>" : "") +
         '<div class="stage">' + body() + "</div>" +
         '<div class="stage-nav">' + (stage > 0 ? '<button type="button" class="btn ghost" id="bzBack">Back</button>' : "<span></span>") +
         (stage < 4 ? '<button type="button" class="btn" id="bzNext">' + (stage === 3 ? "Decide" : "Continue") + "</button>" : "") + "</div></div>";
@@ -248,46 +252,7 @@
       return { cls: "good", end: true, title: "Accepted. A wonderful business at a sensible price.", text: rows + "Look at the second line. The lower price is what protects you when things disappoint. That gap has a name: the margin of safety." };
     }
     draw();
-    quickCases();
   };
-
-  function quickCases() {
-    var tabs = $("#caseTabs"), body = $("#caseBody"), picked = {};
-    var labels = { wonderful: "Wonderful", fair: "Fair", avoid: "Avoid" };
-    tabs.innerHTML = LG.cases.map(function (c, i) {
-      return '<button type="button" role="tab" aria-selected="' + (i === 0) + '" data-i="' + i + '">' + esc(c.name.split(" ").slice(0, 2).join(" ")) + "</button>";
-    }).join("");
-    tabs.addEventListener("click", function (e) {
-      var b = e.target.closest("button"); if (!b) return;
-      $$("button", tabs).forEach(function (x) { x.setAttribute("aria-selected", x === b); });
-      draw(+b.dataset.i);
-    });
-    function draw(i) {
-      var c = LG.cases[i], total = c.cash.reduce(function (a, b) { return a + b; }, 0);
-      body.innerHTML =
-        '<div class="panel case view"><h2>' + esc(c.name) + '</h2><p class="kind">' + esc(c.kind) + " &middot; a fictional company</p>" +
-        '<p class="pitch">' + esc(c.pitch) + "</p>" +
-        '<div class="mini"><div><p>Sales, ten years</p>' + bars(c.revenue, "#c59a3f", "#a5523a") + '<p class="sub">$' + c.revenue[0] + "M to $" + c.revenue[9] + "M</p></div>" +
-        "<div><p>Cash left for owners</p>" + bars(c.cash, "#2c4536", "#a5523a") + '<p class="sub">Ten year total: ' + (total < 0 ? "minus " : "") + "$" + Math.abs(total) + "M</p></div></div>" +
-        clues(c.clues, "clue") +
-        '<p class="ask">Your verdict, as an owner</p><div class="choices three">' +
-        Object.keys(labels).map(function (k) { return '<button class="choice" type="button" data-v="' + k + '">' + labels[k] + "</button>"; }).join("") +
-        '</div><div class="verdict" id="caseVerdict" aria-live="polite"></div></div>';
-      wireClues(body);
-      $$(".choice", body).forEach(function (b) {
-        b.addEventListener("click", function () { picked[c.id] = b.dataset.v; verdict(c); });
-      });
-      if (picked[c.id]) verdict(c);
-    }
-    function verdict(c) {
-      var v = picked[c.id], right = v === c.answer, box = $("#caseVerdict");
-      $$(".choice", body).forEach(function (b) { b.classList.toggle("picked", b.dataset.v === v); b.classList.toggle("dim", b.dataset.v !== v); });
-      box.className = "verdict " + (right ? "good" : "warn");
-      box.innerHTML = "<strong>" + (right ? "We agree." : "You said " + labels[v].toLowerCase() + ". We would say " + labels[c.answer].toLowerCase() + ".") + "</strong>" +
-        esc(c.verdict) + '<p class="hint">' + esc(c.takeaway) + "</p>";
-    }
-    draw(0);
-  }
 
   /* ================= 02 Value ================= */
   inits.value = function () {
@@ -462,51 +427,100 @@
     update();
   };
 
-  /* ================= 05 Think More Clearly ================= */
+  /* ================= Human nature ================= */
   inits.thinking = function () {
-    var body = $("#chBody"), dots = $("#chDots"), C = LG.challenges, idx = 0;
-    dots.innerHTML = C.map(function () { return "<i></i>"; }).join("");
-    function draw() {
-      $$("i", dots).forEach(function (d, i) { d.classList.toggle("on", i <= idx); });
-      if (idx >= C.length) return done();
-      var c = C[idx];
-      body.innerHTML = '<div class="panel ch view"><p class="num">Situation ' + (idx + 1) + " of " + C.length + '</p><p class="scn">' + esc(c.scenario) + '</p><p class="q">' + esc(c.ask) + '</p><div class="choices">' +
-        c.options.map(function (o, i) { return '<button class="choice" type="button" data-i="' + i + '">' + esc(o.t) + "</button>"; }).join("") + '</div><div id="chReveal"></div></div>';
-      $$(".choice", body).forEach(function (b) {
-        b.addEventListener("click", function () {
-          var o = c.options[+b.dataset.i], q = quoteById[c.quote];
-          $$(".choice", body).forEach(function (x) { x.classList.toggle("picked", x === b); x.classList.toggle("dim", x !== b); });
-          $("#chReveal").innerHTML = '<div class="reveal"><p class="resp">' + esc(o.r) + '</p><div class="model"><p class="eyebrow">The mental model</p><h3>' + esc(c.model) + "</h3><p>" + esc(c.idea) + "</p>" +
-            (q ? '<button type="button" id="chQ">In their words: ' + esc(q.who.split(",")[0]) + "</button>" : "") + '</div><button class="btn" type="button" id="chNext">' + (idx === C.length - 1 ? "Finish" : "Next situation") + "</button></div>";
-          if (q) $("#chQ").addEventListener("click", function () { openQuote(q.id); });
-          $("#chNext").addEventListener("click", function () { idx++; draw(); window.scrollTo({ top: dots.getBoundingClientRect().top + window.scrollY - 76 }); });
-        });
-      });
-    }
-    function done() {
-      body.innerHTML = '<div class="panel done view"><h2>Eight models. One habit.</h2><p>The habit is the pause between the instinct and the decision. Munger kept a checklist of these and ran through it before anything important.</p><ul>' +
-        C.map(function (c) { return "<li>" + esc(c.model) + "</li>"; }).join("") + '</ul><button class="btn ghost" type="button" id="chAgain">Start again</button></div>';
-      $("#chAgain").addEventListener("click", function () { idx = 0; draw(); });
-    }
-    draw();
+    var box = $("#nature");
+    box.innerHTML = LG.nature.map(function (n) {
+      var q = n.quote && quoteById[n.quote];
+      return '<details class="nat"><summary><span><b>' + esc(n.model) + "</b><i>" + esc(n.line) + "</i></span></summary>" +
+        '<p class="scn">' + esc(n.scenario) + '</p><p class="resp">' + esc(n.insight) + "</p>" +
+        '<div class="model"><p class="eyebrow">The idea &middot; our reading</p><p>' + esc(n.idea) + "</p>" +
+        (q ? '<button type="button" data-q="' + q.id + '">In their words: ' + esc(q.who.split(",")[0]) + "</button>" : "") + "</div></details>";
+    }).join("");
+    wireQuotes(box);
+  };
+
+  /* ================= Their Story ================= */
+  var ordinals = ["One", "Two", "Three", "Four", "Five"];
+  inits.story = function () {
+    rail($("#storyRail"), LG.story.map(function (p) { return p.part; }), "part");
+    var body = $("#storyBody");
+    body.innerHTML = LG.story.map(function (p, i) {
+      return '<section class="part" id="part' + i + '"><header class="part-head wrap"><p class="eyebrow">Part ' + ordinals[i] + " &middot; " + esc(p.years) + "</p><h2>" + esc(p.part) + '</h2><p class="setting">' + esc(p.intro) + "</p></header>" +
+        p.chapters.map(function (c) {
+          return '<article class="chapter" id="s-' + c.id + '">' + figure(c.img, c.year) + '<div class="wrap"><h3 class="ch-title">' + esc(c.title) + "</h3>" +
+            c.text.map(function (t) { return '<p class="what">' + esc(t) + "</p>"; }).join("") +
+            (c.aside ? '<p class="aside"><span>An observation</span>' + esc(c.aside) + "</p>" : "") +
+            (c.quote ? quoteCard(c.quote) : "") +
+            '<div class="ch-q"><p class="eyebrow">The lesson &middot; our reading</p><p>' + esc(c.lesson) + '</p></div><p class="credit">' + esc(c.img.credit) + "</p></div></article>";
+        }).join("") + "</section>";
+    }).join("");
+    wireQuotes(body);
+  };
+
+  /* ================= The Business Adventures ================= */
+  inits.adventures = function () {
+    rail($("#advRail"), LG.adventures.map(function (a) { return a.company; }), "adv");
+    var body = $("#advBody");
+    body.innerHTML = LG.adventures.map(function (a, i) {
+      var row = function (k, v) { return "<dt>" + k + "</dt><dd>" + esc(v) + "</dd>"; };
+      return '<article class="chapter adv" id="a-' + a.id + '"><span id="adv' + i + '"></span>' + figure(a.img, a.year) + '<div class="wrap"><p class="ch-no">' + esc(a.company) + '</p><h2>' + esc(a.title) + "</h2><dl>" +
+        row("The story", a.story) + row("The decision", a.decision) + row("The business lesson &middot; our reading", a.lesson) + row("The lesson today", a.today) + "</dl>" +
+        quoteCard(a.quote) + '<p class="credit">' + esc(a.img.credit) + "</p></div></article>";
+    }).join("");
+    wireQuotes(body);
+  };
+
+  /* ================= The Art of Thinking ================= */
+  inits.ideas = function () {
+    $("#ideaList").innerHTML = LG.ideas.map(function (d) {
+      return '<li><a href="#/' + d.view + '"><span class="t">' + esc(d.name) + '</span><span class="d">' + esc(d.line) + '</span><span class="l">' + esc(d.learned) + "</span></a></li>";
+    }).join("");
   };
 
   /* ================= Archive ================= */
+  function archiveItems() {
+    var seen = {}, out = [];
+    var add = function (o) { if (!seen[o.img.file]) { seen[o.img.file] = 1; out.push(o); } };
+    LG.story.forEach(function (p) { p.chapters.forEach(function (c) { add({ at: c.at || parseInt(c.year, 10), year: c.year, title: c.title, img: c.img, caption: c.text[0], to: "story/" + c.id, label: "Read the story" }); }); });
+    LG.adventures.forEach(function (a) { add({ at: parseInt(a.year, 10), year: a.year, title: a.company + ": " + a.title.charAt(0).toLowerCase() + a.title.slice(1), img: a.img, caption: a.story, to: "adventures/" + a.id, label: "Read the adventure" }); });
+    LG.archiveExtra.forEach(function (x) { add({ at: parseInt(x.year, 10), year: x.year, title: x.title, img: x.img, caption: x.caption, to: x.link.to, label: x.link.label }); });
+    return out.sort(function (a, b) { return a.at - b.at; });
+  }
   inits.archive = function () {
-    $("#rail").innerHTML = LG.history.map(function (h, i) { return '<button type="button" data-i="' + i + '">' + esc(h.year) + "</button>"; }).join("");
-    $("#chapters").innerHTML = LG.history.map(function (h, i) {
-      var im = h.img, src = commons(im.file);
-      var fig = im.zoom ? '<div class="ch-img zoom" role="img" aria-label="' + esc(im.alt) + '" style="background-image:url(&quot;' + src + '&quot;)"></div>'
-        : '<img class="ch-img' + (im.chart ? " chart" : "") + '" loading="lazy" alt="' + esc(im.alt) + '" src="' + src + '"' + (im.pos ? ' style="object-position:' + im.pos + '"' : "") + ">";
-      return '<article class="chapter" id="ch' + i + '"><figure class="ch-fig">' + fig + '<span class="ch-year">' + esc(h.year) + "</span></figure>" +
-        '<div class="wrap"><p class="ch-no">Chapter ' + (i + 1) + " of " + LG.history.length + '</p><p class="setting">' + esc(h.setting) + "</p><h2>" + esc(h.title) + '</h2><p class="what">' + esc(h.what) + "</p>" +
-        "<details><summary>The decision, and the lesson</summary><dl><dt>The decision</dt><dd>" + esc(h.decision) + "</dd><dt>The lesson &middot; our reading</dt><dd>" + esc(h.lesson) + "</dd></dl></details>" +
-        '<div class="ch-q"><p class="eyebrow">A question for you</p><p>' + esc(h.question) + '</p></div><p class="credit">' + esc(im.credit) + "</p></div></article>";
-    }).join("");
-    $("#rail").addEventListener("click", function (e) {
+    var items = archiveItems(), chips = $("#arChips"), box = $("#gallery"), tag = "all";
+    var tags = [["all", "Everything"], ["warren", "Warren"], ["charlie", "Charlie"], ["together", "Together"], ["company", "The companies"], ["crisis", "The crises"]];
+    chips.innerHTML = tags.map(function (t) { return '<button type="button" data-t="' + t[0] + '" aria-pressed="' + (t[0] === "all") + '">' + t[1] + "</button>"; }).join("");
+    chips.addEventListener("click", function (e) {
       var b = e.target.closest("button"); if (!b) return;
-      window.scrollTo({ top: $("#ch" + b.dataset.i).getBoundingClientRect().top + window.scrollY - 104 });
+      tag = b.dataset.t; $$("button", chips).forEach(function (x) { x.setAttribute("aria-pressed", x === b); }); draw();
     });
+    function draw() {
+      var groups = {}, order = [];
+      items.forEach(function (it, i) {
+        if (tag !== "all" && it.img.tags.indexOf(tag) < 0) return;
+        var d = it.at < 1900 ? "Before their time" : "The " + Math.floor(it.at / 10) * 10 + "s";
+        if (!groups[d]) { groups[d] = []; order.push(d); }
+        groups[d].push(i);
+      });
+      box.innerHTML = order.map(function (d) {
+        return '<section class="decade view"><h2 class="wrap">' + d + '</h2><div class="gallery">' + groups[d].map(function (i) {
+          var it = items[i], im = it.img;
+          return '<button type="button" class="tile" data-i="' + i + '">' + (im.zoom ? '<span class="tile-img zoom" style="background-image:url(&quot;' + commons(im.file, 640) + '&quot;)"></span>'
+            : '<img class="tile-img' + (im.chart ? " chart" : "") + '" loading="lazy" alt="' + esc(im.alt) + '" src="' + commons(im.file, 640) + '"' + (im.pos ? ' style="object-position:' + im.pos + '"' : "") + ">") +
+            '<span class="tile-y">' + esc(it.year) + '</span><span class="tile-t">' + esc(it.title) + "</span></button>";
+        }).join("") + "</div></section>";
+      }).join("");
+    }
+    box.addEventListener("click", function (e) {
+      var b = e.target.closest(".tile"); if (!b) return;
+      var it = items[+b.dataset.i], im = it.img;
+      openSheet((im.zoom ? '<div class="sheet-img ch-img zoom" role="img" aria-label="' + esc(im.alt) + '" style="background-image:url(&quot;' + commons(im.file) + '&quot;)"></div>'
+        : '<img class="sheet-img' + (im.chart ? " chart" : "") + '" alt="' + esc(im.alt) + '" src="' + commons(im.file) + '">') +
+        '<p class="credit">' + esc(im.credit) + '</p><p class="eyebrow sheet-y">' + esc(it.year) + '</p><p class="big" id="qSheetText">' + esc(it.title) + "</p>" +
+        '<p class="sheet-cap">' + esc(it.caption) + '</p><a class="btn" href="#/' + it.to + '">' + esc(it.label) + "</a>");
+    });
+    draw();
   };
 
   /* ================= A Question Worth Thinking About ================= */
@@ -522,7 +536,7 @@
         var o = q.options[+b.dataset.i];
         $$(".choice", body).forEach(function (x) { x.classList.toggle("picked", x === b); x.classList.toggle("dim", x !== b); });
         $("#qwReveal").innerHTML = '<div class="reveal"><p class="resp">' + esc(o.r) + '</p><div class="model"><p class="eyebrow">The principle</p><h3>' + esc(q.principle) + "</h3></div>" +
-          "<details><summary>Go a little deeper</summary><p>" + esc(q.deeper) + '</p><p><a class="text-link" href="#/' + q.link.view + '">' + esc(q.link.label) + "</a></p></details></div>";
+          "<details><summary>Go a little deeper</summary><p>" + esc(q.deeper) + '</p><p><a class="text-link" href="#/' + q.link.to + '">' + esc(q.link.label) + "</a></p></details></div>";
       });
     });
     $("#qwShare").addEventListener("click", function () {
@@ -554,7 +568,7 @@
       $("#qCount").textContent = hits.length + (hits.length === 1 ? " quotation" : " quotations");
       list.innerHTML = hits.length ? hits.map(function (q) {
         return '<li><button type="button" data-id="' + q.id + '"><span class="qt">' + esc(q.text) + '</span><span class="qw"><b>' + esc(byline(q)) + "</b> &middot; " + esc(q.cats.join(", ")) + "</span></button></li>";
-      }).join("") : '<li class="empty">Nothing matches. As Munger might have said: I have nothing to add.</li>';
+      }).join("") : '<li class="empty">Nothing matches. To borrow five words from Charlie: I have nothing to add.</li>';
     }
     draw();
   };
@@ -577,13 +591,12 @@
   /* ================= About ================= */
   inits.about = function () {
     var seen = {}, items = Object.keys(LG.photos).map(function (k) { return { credit: LG.photos[k].credit, page: LG.photos[k].page }; });
-    LG.history.forEach(function (h) { items.push({ credit: h.img.credit, page: "https://commons.wikimedia.org/wiki/File:" + encodeURIComponent(h.img.file.replace(/ /g, "_")) }); });
+    archiveItems().forEach(function (h) { items.push({ credit: h.img.credit, page: "https://commons.wikimedia.org/wiki/File:" + encodeURIComponent(h.img.file.replace(/ /g, "_")) }); });
     $("#credits").innerHTML = items.filter(function (p) { if (seen[p.page]) return false; seen[p.page] = 1; return true; }).map(function (p) {
       return "<li>" + esc(p.credit) + ' <a href="' + p.page + '" rel="noopener">View the original</a></li>';
     }).join("");
   };
 
-  drawJourney();
   window.addEventListener("hashchange", route);
   route();
 })();
