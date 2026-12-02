@@ -280,82 +280,6 @@ LG.quotes = [
   }
 ];
 
-/* ---------- Historical archive ---------- */
-LG.history = [
-  {
-    year: "1720", title: "The genius and the bubble",
-    teaser: "Sir Isaac Newton could measure the heavens. He could not sit still.",
-    what: "Shares in Britain's South Sea Company soared on promises of trade riches, then collapsed. Newton, by most accounts, sold early at a profit, bought back in near the top, and lost a fortune.",
-    interesting: "He was among the most brilliant people who ever lived. Intelligence offered no protection once his neighbors were getting rich without him.",
-    lesson: "Bubbles are a problem of temperament, not of IQ.",
-    today: "The feeling of being left behind is as strong now as it was three centuries ago. Recognizing the feeling is the defense."
-  },
-  {
-    year: "1959", title: "A dinner in Omaha",
-    teaser: "Two Omaha men who had worked in the same grocery finally met. One was 28, the other 35.",
-    what: "Friends introduced Warren Buffett, a young investor, to Charlie Munger, a lawyer visiting from Los Angeles. Both had worked as boys in the same grocery store, owned by Buffett's grandfather, in different years.",
-    interesting: "By every account they did not stop talking. The partnership that followed ran for more than six decades with, as both men said, never an argument.",
-    lesson: "Choose your partners for their honesty and their willingness to tell you that you are wrong.",
-    today: "The most valuable person in your working life may be the one who disagrees with you well."
-  },
-  {
-    year: "1965", title: "The mill that started it all",
-    teaser: "Berkshire Hathaway began as a mistake made out of spite.",
-    what: "Buffett had bought shares in a struggling New England textile maker because they were cheap. When its chief offered to buy them back for an eighth of a dollar less than he had promised, Buffett got angry, bought control of the company instead, and found himself owning a dying business.",
-    interesting: "The textile mills closed in 1985. Buffett has said the decision to build on that foundation, rather than a good business, cost him an enormous sum.",
-    lesson: "A cheap price does not make a bad business good. And anger is an expensive adviser.",
-    today: "Notice when you are making a decision to win an argument."
-  },
-  {
-    year: "1972", title: "A box of chocolates",
-    teaser: "Paying up for See's Candies changed everything that came after.",
-    what: "Through a company they controlled, Buffett and Munger bought See's Candies of California for $25 million. It was far more than Buffett's bargain hunting habits allowed, and Munger pushed him to do it.",
-    interesting: "See's needed almost no new capital, and customers accepted a price increase nearly every year. By 2007 Buffett reported it had earned $1.35 billion before tax, nearly all of it sent on to be invested elsewhere.",
-    lesson: "A business that can raise prices without losing customers, and grow without consuming cash, is rare and worth paying for.",
-    today: "Look for the See's quality in what you buy and where you work: loyalty that survives a price increase."
-  },
-  {
-    year: "1988", title: "The real thing",
-    teaser: "After the 1987 crash, Berkshire made its largest purchase yet: Coca-Cola.",
-    what: "Over 1988 and 1989 Berkshire spent about $1 billion on roughly 7% of the Coca-Cola Company, a product Buffett had sold around his neighborhood as a boy, six bottles at a time.",
-    interesting: "Nothing about it was hidden. Everyone on earth knew the brand. The insight was only that the business was better, and its future longer, than its price implied.",
-    lesson: "You do not need secret information. You need a clear view of something in plain sight.",
-    today: "In his 2022 letter Buffett noted the annual dividend from Coca-Cola had grown from $75 million in 1994 to $704 million. He had only to keep holding."
-  },
-  {
-    year: "1991", title: "Nine months at Salomon",
-    teaser: "A scandal handed Buffett a job he did not want, and a sentence people still quote.",
-    what: "A trader at Salomon Brothers, where Berkshire was a major investor, submitted false bids in auctions of U.S. Treasury securities, and senior managers were slow to report it. With the firm close to collapse, Buffett stepped in as interim chairman.",
-    interesting: "He opened the books to regulators completely, a strategy lawyers thought reckless, and told Congress he would be understanding about lost money and ruthless about lost reputation.",
-    lesson: "In a crisis, candor is not only right. It is usually the best strategy.",
-    today: "Bad news does not improve with age. Deliver it early and in full."
-  },
-  {
-    year: "1999", title: "What's Wrong, Warren?",
-    teaser: "At the height of the internet boom, the world decided Buffett had lost his touch.",
-    what: "Berkshire owned no internet stocks and badly trailed a soaring market in 1999. In its last issue of the year, Barron's ran a cover story asking what was wrong with him.",
-    interesting: "Buffett never claimed the internet was unimportant. He said he could not tell which companies would be earning good money in ten years. The Nasdaq peaked in March 2000 and went on to lose more than three quarters of its value.",
-    lesson: "Looking foolish for a while is the admission price of independent thought.",
-    today: "Every era has something everyone must own. Not understanding it is a perfectly good reason to decline."
-  },
-  {
-    year: "2008", title: "Buy American. I Am.",
-    teaser: "When credit froze and banks failed, two patient men were holding cash.",
-    what: "In the worst weeks of the financial crisis Berkshire invested $5 billion in Goldman Sachs and $3 billion in General Electric, on terms only a buyer with ready cash and a trusted name could get. In October, Buffett wrote in The New York Times that he was buying American stocks for his own account.",
-    interesting: "He was early. Stocks fell much further before the bottom in March 2009, and he said plainly that he could not predict the short term.",
-    lesson: "Patience is not passive. It is the discipline of keeping the means to act when others cannot.",
-    today: "An emergency fund is the household version of Berkshire's cash pile. Its return is measured in options, not interest."
-  },
-  {
-    year: "2023", title: "Nothing to add",
-    teaser: "Charlie Munger died on November 28, 2023, a few weeks short of his hundredth birthday.",
-    what: "For decades the two sat side by side for hours at Berkshire's annual meeting in Omaha, with candy and soft drinks, answering every question shareholders asked. Buffett would give the long answer. Munger would often follow with four words: I have nothing to add.",
-    interesting: "When Munger did add something, it was usually the bluntest and funniest sentence of the day. Buffett wrote afterward that Charlie was the architect of Berkshire and he himself the general contractor.",
-    lesson: "A long partnership, kept with good humor, may be the best investment either man ever made.",
-    today: "Wealth was the byproduct. The thing they built was a way of thinking, and it is free to anyone who wants it."
-  }
-];
-
 /* ---------- Lesson 01: Business Detective (all companies are fictional) ---------- */
 LG.cases = [
   {
@@ -562,3 +486,243 @@ LG.photos = {
     credit: "Charlie Munger at the Wesco annual meeting, Pasadena, 2010. Photo by Nick, via Flickr, CC BY 2.0."
   }
 };
+
+/* ---------- The Archive: documentary chapters ----------
+   img.file is a Wikimedia Commons file name. Every dated fact here must be checked against a source. */
+LG.history = [
+  {
+    year: "1720", title: "The genius and the bubble",
+    setting: "London. Coffee houses, pamphlets, and a share price that will not stop rising.",
+    img: { file: "William Hogarth, The South Sea Scheme, 1721, NGA 30435.jpg", alt: "An eighteenth century engraving of a chaotic London street crowded with speculators", credit: "William Hogarth, The South Sea Scheme, 1721. National Gallery of Art, public domain." },
+    what: "Shares in Britain's South Sea Company soared on promises of trade riches, then collapsed. Sir Isaac Newton, by most accounts, sold early at a profit, bought back in near the top, and lost a fortune.",
+    decision: "The first decision was sound. The one that hurt was the second: buying back in because everyone around him was still getting rich.",
+    lesson: "Bubbles are a problem of temperament, not of intellect.",
+    question: "When did you last buy something mainly because other people were?"
+  },
+  {
+    year: "1950", title: "The teacher",
+    setting: "Nebraska. A nineteen year old from Omaha has just read a book that rearranged his mind.",
+    img: { file: "Benjamin Graham (1894-1976) portrait on 23 March 1950.jpg", alt: "Portrait of Benjamin Graham in 1950", credit: "Benjamin Graham, March 1950. Photographer unknown, public domain.", pos: "50% 18%" },
+    what: "The book was The Intelligent Investor, by Benjamin Graham. Buffett enrolled at Columbia to study under him, later worked at his firm, and in 1956 went home to Omaha to start a partnership of his own.",
+    decision: "Graham gave him two ideas that outlasted everything else: a share is a piece of a business, and a buyer should insist on a margin of safety between the price paid and what the thing is worth.",
+    lesson: "A good teacher saves you decades. Choose yours on purpose.",
+    question: "Whose way of thinking have you deliberately set out to learn?"
+  },
+  {
+    year: "1959", title: "A dinner in Omaha",
+    setting: "Omaha. Two men who worked in the same grocery as boys have still never met.",
+    img: { file: "Buffett and Munger.jpg", alt: "Warren Buffett and Charlie Munger seated at a table on a dark stage", credit: "Still talking, forty-eight years later: the Berkshire Hathaway meeting, 2007. Photo by TEDizen, CC BY 2.0.", zoom: true },
+    what: "Friends introduced Warren Buffett, 28, to Charlie Munger, 35, a lawyer visiting from Los Angeles. By every account they did not stop talking. The partnership ran for more than six decades with, as Buffett said, never an argument.",
+    decision: "Neither needed a partner. Each recognized someone who would tell him when he was wrong, and arranged to keep him close for life.",
+    lesson: "Choose partners for their honesty and their willingness to disagree with you.",
+    question: "Who in your life is allowed to tell you that you are wrong?"
+  },
+  {
+    year: "1965", title: "The mill that started it all",
+    setting: "New Bedford, Massachusetts. The textile industry is leaving New England.",
+    img: { file: "Hathaway side.jpg", alt: "A long brick textile mill building in New Bedford", credit: "Hathaway Mills, New Bedford, Massachusetts, 2007. Photo by Marcbela, public domain." },
+    what: "Buffett had bought shares in a struggling textile maker, Berkshire Hathaway, because they were cheap. When its chief offered to buy them back for an eighth of a dollar less than promised, Buffett got angry and bought control of the company instead.",
+    decision: "He could have taken a small profit and walked away. He chose to own a dying business to make a point. The mills closed in 1985.",
+    lesson: "A cheap price does not make a bad business good. And anger is an expensive adviser.",
+    question: "What have you done lately to win an argument rather than to get a good result?"
+  },
+  {
+    year: "1972", title: "A box of chocolates",
+    setting: "California. A beloved candy maker is for sale, and the price looks too high.",
+    img: { file: "Sees Candies headquarters.jpg", alt: "The See's Candies headquarters building", credit: "See's Candies headquarters, South San Francisco, 2008. Photo by Coolcaesar, CC BY-SA 3.0." },
+    what: "Through a company they controlled, Buffett and Munger paid $25 million for See's Candies. It needed almost no new capital and customers accepted a price increase nearly every year. By 2007 it had earned $1.35 billion before tax.",
+    decision: "The price was about three times the value of the tangible assets on its books. Munger argued the real asset was not on the books: customers who would not accept a substitute.",
+    lesson: "A business that can raise prices without losing customers, and grow without consuming cash, is rare and worth paying for.",
+    question: "What do you buy where a cheaper version simply will not do?"
+  },
+  {
+    year: "1988", title: "The real thing",
+    setting: "A year after the crash of 1987. Investors are still nervous.",
+    img: { file: "Cocacola-5cents-1900.jpg", alt: "A Victorian advertisement for Coca-Cola at five cents a glass", credit: "Coca-Cola advertisement, 1890s. Artist unknown, public domain.", pos: "50% 22%" },
+    what: "Over 1988 and 1989 Berkshire spent about $1 billion on roughly 7% of the Coca-Cola Company, a product Buffett had sold around his neighborhood as a boy. The annual dividend alone grew from $75 million in 1994 to $704 million in 2022.",
+    decision: "There was no secret. Everyone on earth knew the brand. The insight was only that the business was better, and its future longer, than its price implied.",
+    lesson: "You do not need hidden information. You need a clear view of something in plain sight.",
+    question: "What excellent thing is sitting in plain view in your own life, unexamined?"
+  },
+  {
+    year: "1991", title: "Nine months at Salomon",
+    setting: "Wall Street. One of its proudest firms is days from collapse.",
+    img: { file: "Alexander Hamilton statue in front of the Treasury Building in Washington, D.C LCCN2011631526.tif", alt: "The statue of Alexander Hamilton outside the United States Treasury", credit: "The U.S. Treasury Building, Washington. Photo by Carol M. Highsmith, Library of Congress, public domain.", pos: "50% 30%" },
+    what: "A trader at Salomon Brothers, where Berkshire was a major investor, submitted false bids in auctions of U.S. Treasury securities, and senior managers were slow to report it. Buffett stepped in as interim chairman.",
+    decision: "He opened the books to regulators completely, and told Congress he would be understanding about lost money and ruthless about lost reputation.",
+    lesson: "In a crisis, candor is not only right. It is usually the best strategy.",
+    question: "What bad news are you currently sitting on?"
+  },
+  {
+    year: "1994", title: "A latticework",
+    setting: "Los Angeles. A seventy year old lawyer is addressing a room of business students.",
+    img: { file: "Charlie Munger.jpg", alt: "Charlie Munger listening, in a suit and tie", credit: "Charlie Munger at the Wesco annual meeting, 2010. Photo by Nick, via Flickr, CC BY 2.0.", pos: "50% 15%" },
+    what: "At the University of Southern California, Munger gave a talk he called a lesson on elementary, worldly wisdom. His argument: isolated facts are useless. You need the big ideas from many fields, arranged so that they support one another.",
+    decision: "He told students of business that much of what they needed lay outside business: in mathematics, engineering, biology and psychology.",
+    lesson: "The person with one tool mistakes every problem for the one it fits.",
+    question: "Which field you never studied might explain the problem in front of you?"
+  },
+  {
+    year: "1999", title: "What's Wrong, Warren?",
+    setting: "Everywhere. The internet will change everything, and prices say it already has.",
+    img: { file: "NASDAQ IXIC - dot-com bubble.png", alt: "A chart of the Nasdaq index rising steeply to a peak in 2000 and then collapsing", credit: "The Nasdaq Composite index through the bubble. Chart by ed g2s, public domain.", chart: true },
+    what: "Berkshire owned no internet stocks and badly trailed a soaring market. In its last issue of 1999, Barron's ran a cover story asking what was wrong with him. The Nasdaq peaked in March 2000 and lost more than three quarters of its value.",
+    decision: "He could have bought a little of what was soaring, just to quiet the critics. He declined to own what he could not evaluate.",
+    lesson: "Looking foolish for a while is the admission price of independent thought.",
+    question: "What are you declining to own right now, and can you bear looking foolish for it?"
+  },
+  {
+    year: "2008", title: "Buy American. I Am.",
+    setting: "New York. Lehman Brothers has failed and nobody will lend to anybody.",
+    img: { file: "Lehman Brothers-NYC-20080915.jpg", alt: "The Lehman Brothers building in New York on the day the firm failed", credit: "Lehman Brothers, New York, September 15, 2008. Photo by Robert Scoble, CC BY 2.0." },
+    what: "In the worst weeks of the crisis Berkshire invested $5 billion in Goldman Sachs and $3 billion in General Electric, on terms only a buyer with ready cash could get. In October, Buffett wrote in The New York Times that he was buying American stocks.",
+    decision: "The decision had been made years earlier: to hold idle cash through the good times, when it earned almost nothing. He was early, too. Stocks fell further before turning in March 2009.",
+    lesson: "Patience is not passive. It is keeping the means to act when others cannot.",
+    question: "If a rare opportunity arrived this month, would you be able to take it?"
+  },
+  {
+    year: "2023", title: "Nothing to add",
+    setting: "Omaha. Every spring for decades, an arena fills with shareholders.",
+    img: { file: "Buffett & Munger.jpg", alt: "Warren Buffett and Charlie Munger at a table on stage before an audience", credit: "The Berkshire Hathaway shareholders' meeting, 2007. Photo by TEDizen, CC BY 2.0.", zoom: true },
+    what: "The two sat side by side for hours, with candy and soft drinks, answering whatever was asked. Buffett gave the long answer. Munger often followed with five words: I have nothing to add. He died on November 28, 2023, a few weeks short of his hundredth birthday.",
+    decision: "They could have run the meeting like any other company: one scripted hour. They chose to teach, in public, for free, for decades.",
+    lesson: "Buffett wrote that Charlie was the architect of Berkshire and he the general contractor. The long partnership may have been the best investment either man made.",
+    question: "What would you build if you knew you had sixty years and one good partner?"
+  }
+];
+
+/* ---------- Lesson 01: The Corner Bakery (fictional). Figures in millions of dollars. ---------- */
+LG.bakery = {
+  name: "The Corner Bakery",
+  tag: "Fourteen neighborhood shops in one city. Founded 1962.",
+  asking: 140, cash: 7, reserve: 110,
+  years: ["Y1", "Y2", "Y3", "Y4", "Y5", "Y6", "Y7", "Y8"],
+  business: [
+    { q: "What does it sell?", a: "Bread, pastries and coffee. The sourdough recipe has not changed since 1962." },
+    { q: "Who are its customers?", a: "People who live within a ten minute walk. Half of them come in at least three times a week." },
+    { q: "How does it make money?", a: "The average visit is $9 and costs about $7.20 to serve, rent and wages included. Multiply the difference by 5.3 million visits a year." },
+    { q: "What makes them return?", a: "Habit, mostly. It is on the way to work, the staff know their order, and the bread is better than the supermarket's." }
+  ],
+  metrics: [
+    { k: "Sales", unit: "M", data: [34, 36, 38, 40, 42, 44, 46, 48], now: "$48 million", note: "Sales have risen about 5% a year. Half came from new shops, half from gentle price increases." },
+    { k: "Operating profit", unit: "M", data: [6.1, 6.6, 7.1, 7.6, 8.1, 8.6, 9.1, 9.6], now: "$9.6 million", note: "About 20 cents of every sales dollar is left after ingredients, wages and rent. For a food business, that is unusually good." },
+    { k: "Net income", unit: "M", data: [4.6, 5.0, 5.3, 5.7, 6.1, 6.5, 6.8, 7.2], now: "$7.2 million", note: "What remains after interest and tax. Steady, with no bad years." },
+    { k: "Owner cash", unit: "M", data: [4.4, 4.8, 5.1, 5.5, 5.9, 6.3, 6.6, 7.0], now: "$7 million", note: "Profit on paper and cash in hand often differ. Here they nearly match, because ovens last a long time. This is the number an owner can actually spend." },
+    { k: "Debt", unit: "M", data: [6, 5, 4, 3, 2, 1, 0, 0], now: "None", note: "It borrowed to open shops years ago and repaid every dollar from its own earnings." },
+    { k: "Return on capital", unit: "%", data: [24, 25, 25, 26, 27, 27, 28, 28], now: "28%", note: "For every $100 tied up in ovens, shops and flour, the bakery earns about $28 a year. Most businesses are pleased with $10." }
+  ],
+  moat: [
+    { k: "Brand loyalty", level: 3, a: "Three generations of the same families. Regulars can pick its loaf in a blind tasting." },
+    { k: "Pricing power", level: 2, a: "It raises prices 2 or 3% a year without complaint. A 10% jump would send people to the supermarket." },
+    { k: "Economies of scale", level: 1, a: "One central kitchen serves all fourteen shops, which helps. A national chain still buys flour far more cheaply." },
+    { k: "Switching costs", level: 0, a: "None. Changing bakeries costs a customer nothing but a slightly longer walk." },
+    { k: "A defensible position", level: 2, a: "Its shops hold the best corners in their neighborhoods. A new rival would have to settle for second best." }
+  ],
+  levels: ["None", "Slight", "Some", "Strong"],
+  threat: "One thing to note: a national coffee chain has opened near three of the fourteen shops. Sales at those three have stopped growing.",
+  moatVerdict: "A real moat, but a local one: narrow, and well kept.",
+  management: [
+    { q: "Who runs it?", a: "The founder's granddaughter, now in her eleventh year. She owns 30% of the company and pays herself a modest salary." },
+    { q: "What happens to the cash?", a: "She opens about one shop a year, and only when a great corner comes free. Everything else is paid out to the owners." },
+    { q: "Does it need heavy investment to grow?", a: "No. A new shop costs about $900,000 and earns that back in under four years." },
+    { q: "Is she thinking long term?", a: "She turned down an offer to franchise nationally. Some call that timid. Others note that the bakery has never had a losing year." }
+  ],
+  further: "You ask for the lease schedule. Five of the fourteen leases expire within three years, and rents in those neighborhoods have risen sharply. Nothing alarming. One more reason not to pay for perfection."
+};
+
+/* ---------- A Question Worth Thinking About ---------- */
+LG.questions = [
+  {
+    id: "whole-or-part", q: "Would you rather own all of an average business or a tenth of an extraordinary one?",
+    options: [
+      { t: "All of the average one. I would be in charge.", r: "Control feels valuable. But being in charge of a mediocre business mostly means being in charge of its problems." },
+      { t: "A tenth of the extraordinary one.", r: "Most long term owners end up here. A small share of something that keeps getting better tends to outgrow the whole of something that does not." },
+      { t: "It depends on the price.", r: "The most complete answer. Quality tells you what to want. Price tells you whether to buy it." }
+    ],
+    principle: "What you own matters more than how much of it you control.",
+    deeper: "A share of stock is exactly this choice in miniature. You will never run the company. The useful question is whether the business is one you would be glad to own a piece of for a very long time.",
+    link: { view: "business", label: "Lesson 01: Understand Businesses" }
+  },
+  {
+    id: "buy-high", q: "Why do people buy more when prices are rising and sell when prices are falling?",
+    options: [
+      { t: "Rising prices feel like proof.", r: "Yes. A climbing price looks like evidence that everyone else knows something. Usually they are looking at the same price you are." },
+      { t: "Losses hurt more than gains please.", r: "Also true. A falling price produces a pain people will pay almost anything to stop, including selling at the worst moment." },
+      { t: "Because they are foolish.", r: "Tempting, but no. Clever people do it constantly. It is a feature of being human, which is why a plan made in advance works better than willpower." }
+    ],
+    principle: "In most shops, a sale attracts buyers. In markets, it frightens them.",
+    deeper: "If you expect to be buying for years to come, lower prices are good news, in the same way cheaper groceries are good news for someone who plans to keep eating.",
+    link: { view: "patience", label: "Lesson 04: Master Patience" }
+  },
+  {
+    id: "growth", q: "Is a company with rapidly growing sales necessarily a wonderful business?",
+    options: [
+      { t: "Yes. Growth is the point.", r: "Growth is only valuable when each new dollar invested earns a good return. Plenty of companies have grown their way into bankruptcy." },
+      { t: "No. It depends what the growth costs.", r: "Exactly. Some businesses must spend more than they earn simply to keep growing. Their owners get larger numbers and less cash." }
+    ],
+    principle: "Growth is an ingredient of value, not a synonym for it.",
+    deeper: "Airlines changed the world and grew for a century. Taken together, their owners made very little. Ask where the money goes after the sale is made.",
+    link: { view: "business", label: "Lesson 01: meet Skyline Regional Air" }
+  },
+  {
+    id: "great-terrible", q: "Can a great business be a terrible investment?",
+    options: [
+      { t: "No. Quality always wins in the end.", r: "In the end can be a very long time. Pay twice what a great business is worth and you may wait a decade just to get back to even." },
+      { t: "Yes. At the wrong price.", r: "Yes. The business and the investment are two different things. One is what you own. The other is what you own it for." }
+    ],
+    principle: "A purchase has two parts: the thing, and the price. Both must be right.",
+    deeper: "At the peak of the 1999 bubble, some excellent companies were selling for prices that assumed decades of perfection. The companies thrived. Their shareholders waited many years to see a profit.",
+    link: { view: "value", label: "Lesson 02: Discover Value" }
+  },
+  {
+    id: "more-or-fewer", q: "Which is worth more: earning more money or avoiding unnecessary mistakes?",
+    options: [
+      { t: "Earning more.", r: "A natural instinct. But a single large mistake can erase years of earning, and the arithmetic is cruel: lose half, and you need to double just to return." },
+      { t: "Avoiding mistakes.", r: "Both men would agree. Munger said their advantage came from trying to be consistently not stupid, rather than trying to be very intelligent." }
+    ],
+    principle: "You do not have to be brilliant. You have to avoid the big errors.",
+    deeper: "Amateur tennis is won by the player who makes fewer errors, not the one who hits more winners. Much of life is amateur tennis.",
+    link: { view: "lighter", label: "Visit the Mistake Museum" }
+  },
+  {
+    id: "market-closed", q: "If the stock market closed tomorrow for ten years, would you be happy owning what you own?",
+    options: [
+      { t: "Yes. I own businesses I understand.", r: "Then you are an owner, and the daily price is a convenience you could live without." },
+      { t: "No. I would be worried.", r: "A useful discovery. It suggests you are relying on being able to sell to someone else, rather than on what the things themselves will earn." },
+      { t: "I have never thought about it.", r: "Most people have not. It is the fastest test there is for telling an investment from a bet." }
+    ],
+    principle: "If you would not own it without a price quote, the quote is what you own.",
+    deeper: "A farm, a shop and an apartment building have no daily price. Their owners judge them by what they produce. Shares can be judged the same way.",
+    link: { view: "patience", label: "Lesson 04: Master Patience" }
+  },
+  {
+    id: "nothing", q: "Is doing nothing a decision?",
+    options: [
+      { t: "No. A decision means acting.", r: "It feels that way. Yet leaving money idle, staying in a job, or keeping a poor investment are all choices, made again every morning." },
+      { t: "Yes. And sometimes the best one.", r: "Yes, with one condition: it should be chosen, not drifted into. Deliberate inaction and neglect look identical from outside." }
+    ],
+    principle: "Inaction is a position. Hold it on purpose or not at all.",
+    deeper: "Patience means waiting on something good. Stubbornness means waiting on something bad. From the outside they look the same, so check which one you are doing.",
+    link: { view: "patience", label: "Lesson 04: Edith and Rex" }
+  },
+  {
+    id: "wrong", q: "When you are certain you are right, how would you find out if you were wrong?",
+    options: [
+      { t: "I would see the evidence.", r: "Perhaps. People are remarkably good at not seeing evidence they dislike. Certainty makes it worse." },
+      { t: "Someone would tell me.", r: "Only if you have someone who is willing to, and whom you have not trained to stop." },
+      { t: "I am not sure I would.", r: "The honest answer, and the beginning of a remedy: decide in advance what would change your mind." }
+    ],
+    principle: "Feeling certain is not evidence of being right.",
+    deeper: "Munger admired Charles Darwin for giving special attention to evidence against his own favorite ideas. It is unnatural. That is why it is an advantage.",
+    link: { view: "thinking", label: "Lesson 05: Think More Clearly" }
+  }
+];
+
+/* ---------- Your Journey to Better Judgment ---------- */
+LG.journey = [
+  { view: "business", name: "Understand a Business", challenge: "This week, pick one business you use often. In one sentence, say why a rival could not easily take its customers. If you cannot, that is an answer too." },
+  { view: "value", name: "Recognize Value", challenge: "Before your next sizeable purchase, write down what it is worth to you. Only then look at the price." },
+  { view: "compounding", name: "Understand Compounding", challenge: "Name one thing, money or otherwise, that you could begin adding to this month and leave alone for twenty years." },
+  { view: "patience", name: "Practice Patience", challenge: "Choose one price you check too often. Do not look at it for thirty days. Notice what changes, and what does not." },
+  { view: "thinking", name: "Think More Clearly", challenge: "Before your next important decision, write down three ways it could fail. Keep the note where you will find it again." }
+];

@@ -36,6 +36,7 @@
     <a href="#/patience"><span>04</span>Master Patience</a>
     <a href="#/thinking"><span>05</span>Think More Clearly</a>
     <p class="eyebrow">Explore</p>
+    <a href="#/question">A Question Worth Thinking About</a>
     <a href="#/archive">The Archive</a>
     <a href="#/library">The Wisdom Library</a>
     <a href="#/lighter">The Lighter Side</a>
@@ -53,30 +54,39 @@
       <div style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/c/ca/Charlie_Munger.jpg/960px-Charlie_Munger.jpg')"></div>
     </div>
     <div class="hero-text">
-      <p class="eyebrow light">A school of business, value and wisdom</p>
-      <h1 class="hero-title">The Long Game</h1>
-      <p class="hero-lede">Learn to think about business, value, money and time differently.</p>
-      <p class="hero-sub">Lessons in better judgment inspired by Warren Buffett and Charlie Munger.</p>
-      <a class="btn light" href="#lessons">Begin</a>
+      <h1 class="hero-q">What if the most valuable thing you could learn was how to think?</h1>
+      <p class="hero-lede">Explore the ideas behind great businesses, intelligent decisions, and extraordinary compounding.</p>
+      <a class="btn light" href="#lessons">Begin the Journey</a>
     </div>
   </div>
 
   <div class="creed wrap">
+    <p class="eyebrow">The Long Game</p>
     <p><em>Think clearly.</em></p>
     <p><em>Recognize value.</em></p>
     <p><em>Let time work.</em></p>
-    <p class="creed-note">This is not an investing website. It is a place to practice judgment. Each lesson takes about a minute, and none of them will tell you what to buy.</p>
+    <p class="creed-note">Lessons in better judgment, inspired by Warren Buffett and Charlie Munger. No stock tips.</p>
   </div>
 
   <div class="wrap" id="lessons">
-    <p class="eyebrow">Five lessons</p>
+    <p class="eyebrow">Your journey to better judgment</p>
+    <div class="jbar" aria-hidden="true"><i id="jFill"></i></div>
+    <p class="jtext" id="jText">Five stages. About a minute each. Each builds on the last.</p>
     <ol class="entries">
-      <li><a href="#/business"><span class="n">01</span><span class="t">Understand Businesses</span><span class="d">Read a company the way an owner would.</span></a></li>
-      <li><a href="#/value"><span class="n">02</span><span class="t">Discover Value</span><span class="d">The same business, three different prices.</span></a></li>
-      <li><a href="#/compounding"><span class="n">03</span><span class="t">Experience Compounding</span><span class="d">Watch a snowball find a long hill.</span></a></li>
-      <li><a href="#/patience"><span class="n">04</span><span class="t">Master Patience</span><span class="d">Two investors. One of them does nothing.</span></a></li>
-      <li><a href="#/thinking"><span class="n">05</span><span class="t">Think More Clearly</span><span class="d">Eight situations, eight ways to fool yourself.</span></a></li>
+      <li><a href="#/business"><span class="n">01</span><span class="t">Understand a Business</span><span class="d">A bakery is for sale. Would you buy it?</span><span class="mark" data-mark="business"></span></a></li>
+      <li><a href="#/value"><span class="n">02</span><span class="t">Recognize Value</span><span class="d">The same business at three different prices.</span><span class="mark" data-mark="value"></span></a></li>
+      <li><a href="#/compounding"><span class="n">03</span><span class="t">Understand Compounding</span><span class="d">Watch a snowball find a long hill.</span><span class="mark" data-mark="compounding"></span></a></li>
+      <li><a href="#/patience"><span class="n">04</span><span class="t">Practice Patience</span><span class="d">Edith does nothing. Rex stays busy.</span><span class="mark" data-mark="patience"></span></a></li>
+      <li><a href="#/thinking"><span class="n">05</span><span class="t">Think More Clearly</span><span class="d">Eight situations, eight ways to fool yourself.</span><span class="mark" data-mark="thinking"></span></a></li>
     </ol>
+  </div>
+
+  <div class="wrap">
+    <a class="qday" href="#/question">
+      <p class="eyebrow">A question worth thinking about</p>
+      <h2 id="qdayText"></h2>
+      <span>Think it over</span>
+    </a>
   </div>
 
   <div class="band forest">
@@ -110,7 +120,7 @@
     <a class="door" href="#/archive">
       <p class="eyebrow">The Archive</p>
       <h3>History, told for what it teaches</h3>
-      <p>A grudge that became Berkshire. A box of chocolates that changed their minds. Nine stories.</p>
+      <p>A grudge that became Berkshire. A box of chocolates that changed their minds. Eleven chapters.</p>
     </a>
     <a class="door" href="#/library">
       <p class="eyebrow">The Wisdom Library</p>
@@ -132,11 +142,14 @@
 <!-- ===================== 01 BUSINESS ===================== -->
 <section class="view lesson" data-view="business" data-title="Understand Businesses" hidden>
   <header class="lesson-head wrap">
-    <p class="eyebrow">Lesson 01 &middot; Understand Businesses</p>
+    <p class="eyebrow">Stage 1 of 5 &middot; Understand a Business</p>
     <h1>Don&rsquo;t just look at the stock. Understand the business.</h1>
-    <p class="lede">A share is a small piece of a real company. Here are three, all invented. Open the clues, then give your verdict as an owner.</p>
+    <p class="lede">A share is a small piece of a real company, so practice on a whole one. The Corner Bakery is for sale. Investigate it, then decide whether to buy.</p>
   </header>
-  <div class="wrap">
+  <div class="wrap"><div id="dossier"></div></div>
+  <div class="wrap deeper">
+    <h2>Three quick cases</h2>
+    <p class="quiet sub-lede">Shorter investigations, all invented. Open the clues, then give your verdict as an owner.</p>
     <div class="seg" id="caseTabs" role="tablist" aria-label="Choose a company"></div>
     <div id="caseBody"></div>
   </div>
@@ -146,67 +159,78 @@
     <details><summary>What keeps competitors away?</summary><p>High profits invite imitation. A moat is whatever stops it: a brand people ask for by name, a cost nobody can match, a habit too tiresome to change. If you cannot name the moat, assume there is none.</p></details>
     <details><summary>What happens to the cash?</summary><p>Managers decide whether profits are reinvested well, wasted on empire building, or returned to owners. Over decades, those decisions matter as much as the business itself. This is capital allocation, and it is most of a chief executive&rsquo;s real job.</p></details>
   </div>
+  <div class="wrap" data-challenge="business"></div>
   <div class="wrap" data-quote="business-return"></div>
-  <nav class="next wrap"><a href="#/value"><span>Next lesson</span>Discover Value</a></nav>
+  <nav class="next wrap"><a href="#/value"><span>Stage 2</span>Recognize Value</a></nav>
 </section>
 
 <!-- ===================== 02 VALUE ===================== -->
 <section class="view lesson" data-view="value" data-title="Discover Value" hidden>
   <header class="lesson-head wrap">
-    <p class="eyebrow">Lesson 02 &middot; Discover Value</p>
+    <p class="eyebrow">Stage 2 of 5 &middot; Recognize Value</p>
     <h1>Price is what you pay. Value is what you get.</h1>
-    <p class="lede">Corner Bakery Co. is invented. It hands its owners $10 million in cash this year. What is the whole business worth? Make your own assumptions, then see what the market is asking.</p>
+    <p class="lede">The Corner Bakery hands its owners $7 million in cash this year. The family wants $140 million. What is it worth? Nobody knows exactly. You can still reason about it.</p>
   </header>
   <div class="wrap">
     <div class="panel">
-      <p class="step">Step one &middot; Your estimate of value</p>
+      <p class="step">One &middot; The cash it may produce</p>
       <label class="slider"><span>Cash grows each year by <b id="vG"></b></span>
         <input type="range" id="vGrowth" min="0" max="10" step="1" value="4"></label>
+      <div class="chart" id="vCash"></div>
+      <div class="legend"><span><i class="k k-in"></i>Cash in that year</span><span><i class="k k-gr"></i>What it is worth today</span></div>
+      <p class="step">Two &middot; What a future dollar is worth to you</p>
       <label class="slider"><span>Return you require <b id="vR"></b></span>
         <input type="range" id="vRate" min="7" max="12" step="1" value="9"></label>
+      <p class="quiet">A dollar ten years away is worth less than a dollar today, because today&rsquo;s dollar could be earning. The more you could earn elsewhere, the more the dark bars shrink.</p>
       <div class="readout">
-        <span class="readout-l">Your estimate</span>
+        <span class="readout-l">Your estimate of the whole bakery</span>
         <span class="readout-v" id="vEst"></span>
         <span class="readout-s" id="vRange"></span>
       </div>
-      <p class="step">Step two &middot; The price being asked</p>
+      <p class="step">Three &middot; Now look at the price</p>
+      <div class="seg" id="vTiers" role="group" aria-label="Try three prices">
+        <button type="button" data-t="lo">Attractive</button><button type="button" data-t="mid">Fair</button><button type="button" data-t="hi">Excessive</button>
+      </div>
       <label class="slider"><span>Price for the whole business <b id="vP"></b></span>
-        <input type="range" id="vPrice" min="60" max="420" step="5" value="240"></label>
+        <input type="range" id="vPrice" min="40" max="320" step="5" value="140"></label>
       <div class="meter" id="vMeter" aria-hidden="true"></div>
       <div class="verdict" id="vVerdict" aria-live="polite"></div>
     </div>
-    <p class="fineprint">The estimate adds up ten years of cash, plus a modest forever after, each counted in today&rsquo;s money at the return you require. The shaded band shows how far the answer moves if you are a little wrong. It is an illustration, not a method for valuing real companies.</p>
+    <p class="fineprint">The bakery and its figures are invented. The estimate adds ten years of cash and a modest forever after, each counted in today&rsquo;s money. It is an illustration of the reasoning, not a method for valuing real companies, and the wide band is the honest part.</p>
   </div>
   <div class="wrap deeper">
     <h2>What you just did</h2>
-    <details><summary>You estimated intrinsic value</summary><p>The value of any business is the cash it can give its owners over its remaining life, discounted to today. That is simple to say and impossible to know precisely, which is why your answer came with a wide band.</p></details>
+    <details><summary>You estimated intrinsic value</summary><p>The value of any business is the cash it can give its owners over its remaining life, counted in today&rsquo;s money. That is simple to say and impossible to know precisely, which is why your answer came with a wide band.</p></details>
     <details><summary>You demanded a margin of safety</summary><p>Because the estimate is rough, a sensible buyer insists on paying well below it. The gap is not profit. It is protection against the things you got wrong.</p></details>
     <details><summary>You met opportunity cost</summary><p>The return you require is not arbitrary. It is what you could earn from the next best thing you might do with the money. Raise it and watch the same bakery become worth less, to you.</p></details>
   </div>
+  <div class="wrap" data-challenge="value"></div>
   <div class="wrap" data-quote="price-value"></div>
-  <nav class="next wrap"><a href="#/compounding"><span>Next lesson</span>Experience Compounding</a></nav>
+  <nav class="next wrap"><a href="#/compounding"><span>Stage 3</span>Understand Compounding</a></nav>
 </section>
 
 <!-- ===================== 03 COMPOUNDING ===================== -->
 <section class="view lesson" data-view="compounding" data-title="Experience Compounding" hidden>
   <header class="lesson-head wrap">
-    <p class="eyebrow">Lesson 03 &middot; Experience Compounding</p>
+    <p class="eyebrow">Stage 3 of 5 &middot; Understand Compounding</p>
     <h1>Small things. Extraordinary outcomes. Given enough time.</h1>
     <p class="lede">Money earns money. Then the earnings earn money. For a long while nothing much seems to happen. Move the years and watch.</p>
   </header>
   <div class="wrap">
     <div class="panel">
       <div class="readout big">
-        <span class="readout-l">After <span id="cYearsL"></span> years</span>
+        <span class="readout-l">At age <span id="cAgeL"></span></span>
         <span class="readout-v" id="cFinal"></span>
         <span class="readout-s" id="cSplit"></span>
       </div>
       <div class="chart" id="cChart"></div>
-      <div class="legend"><span><i class="k k-in"></i>What you put in</span><span><i class="k k-gr"></i>What time added</span></div>
-      <label class="slider"><span>Years <b id="cY"></b></span>
+      <div class="legend"><span><i class="k k-in"></i>What you put in</span><span><i class="k k-gr"></i>What it became</span></div>
+      <label class="slider"><span>Years invested <b id="cY"></b></span>
         <input type="range" id="cYears" min="5" max="60" step="1" value="40"></label>
-      <label class="slider"><span>Rate of return <b id="cR"></b></span>
+      <label class="slider"><span>Hypothetical yearly return <b id="cR"></b></span>
         <input type="range" id="cRate" min="1" max="15" step="0.5" value="8"></label>
+      <label class="slider"><span>Starting age <b id="cAg"></b></span>
+        <input type="range" id="cAge" min="18" max="60" step="1" value="25"></label>
       <label class="slider"><span>Starting amount <b id="cS"></b></span>
         <input type="range" id="cStart" min="0" max="50000" step="1000" value="5000"></label>
       <label class="slider"><span>Added each year <b id="cA"></b></span>
@@ -221,59 +245,84 @@
         <p class="quiet" id="halfLine"></p>
       </div>
     </div>
-
-    <div class="panel versus">
-      <p class="step">Starting early against starting late</p>
-      <div class="vs-row">
-        <div><h3>Ada</h3><p>Saves <span class="vsAmt"></span> a year from age 25 to 35, then never adds another cent.</p><span class="vs-v" id="vsA"></span><span class="vs-s" id="vsAin"></span></div>
-        <div><h3>Ben</h3><p>Waits until 35, then saves <span class="vsAmt"></span> a year, every year, to 65.</p><span class="vs-v" id="vsB"></span><span class="vs-s" id="vsBin"></span></div>
-      </div>
-      <div class="vs-bars" id="vsBars" aria-hidden="true"></div>
-      <p class="verdict" id="vsLine" aria-live="polite"></p>
-    </div>
-    <p class="fineprint">A steady rate of return is a simplification. Real returns arrive unevenly, and nobody is promised any particular rate. The arithmetic of time is the point.</p>
   </div>
+
+  <div class="band paper2">
+    <div class="wrap">
+      <p class="eyebrow">An experiment</p>
+      <h2>Ada and Ben save exactly the same amount.</h2>
+      <p class="lede">Each invests $5,000 a year for ten years, $50,000 in all, then never adds another cent. Ada starts at 25. Ben starts at 35. Both leave it alone until 65.</p>
+      <div class="panel ab">
+        <div class="chart" id="abChart"></div>
+        <label class="slider"><span>Hypothetical yearly return, the same for both <b id="abR"></b></span>
+          <input type="range" id="abRate" min="2" max="12" step="0.5" value="8"></label>
+        <div class="ab-table" id="abTable"></div>
+        <div class="verdict" id="abLine" aria-live="polite"></div>
+      </div>
+      <p class="fineprint">Each $5,000 is invested at the start of the year and grows at the same steady rate until age 65. Real returns are never steady and never guaranteed. The arithmetic of time is the point.</p>
+    </div>
+  </div>
+
+  <div class="finale wrap">
+    <p>Time doesn&rsquo;t just pass.<br><em>It compounds.</em></p>
+  </div>
+  <div class="wrap" data-challenge="compounding"></div>
   <div class="wrap" data-quote="snowball"></div>
-  <nav class="next wrap"><a href="#/patience"><span>Next lesson</span>Master Patience</a></nav>
+  <nav class="next wrap"><a href="#/patience"><span>Stage 4</span>Practice Patience</a></nav>
 </section>
 
 <!-- ===================== 04 PATIENCE ===================== -->
 <section class="view lesson" data-view="patience" data-title="Master Patience" hidden>
   <header class="lesson-head wrap">
-    <p class="eyebrow">Lesson 04 &middot; Master Patience</p>
+    <p class="eyebrow">Stage 4 of 5 &middot; Practice Patience</p>
     <h1>The hardest part is often doing nothing.</h1>
-    <p class="lede">Edith and Rex each put $10,000 into the same market for thirty years. Edith buys and goes back to her garden. Rex is a man of action. Decide how much action.</p>
+    <p class="lede">Two invented investors. The same market. Thirty years. You make the decisions for both.</p>
   </header>
   <div class="wrap">
+    <div class="cast">
+      <div class="who edith"><h2>Edith</h2><p>Reads annual reports for pleasure. Checks her account twice a year. Has outlived three brokers.</p></div>
+      <div class="who rex"><h2>Rex</h2><p>Has four screens and a feeling about Thursday. Describes himself as nimble.</p></div>
+    </div>
     <div class="panel">
       <div class="duo">
         <div><span class="duo-n edith">Edith</span><span class="duo-v" id="pE"></span></div>
         <div><span class="duo-n rex">Rex</span><span class="duo-v" id="pX"></span></div>
       </div>
       <div class="chart" id="pChart"></div>
-      <p class="step">Rex&rsquo;s habits</p>
+      <p class="step">Decide for Rex</p>
       <label class="slider"><span>Trading costs and fees each year <b id="pC"></b></span>
         <input type="range" id="pCost" min="0" max="3" step="0.25" value="1"></label>
       <label class="toggle"><input type="checkbox" id="pPanic" checked><span>Sells after every crash and waits a year to feel safe</span></label>
+      <label class="toggle"><input type="checkbox" id="pChase"><span>Buys whatever went up most last year</span></label>
       <label class="toggle"><input type="checkbox" id="pTax"><span>Takes profits every year and pays tax on them</span></label>
+      <p class="step">Decide for Edith</p>
+      <label class="toggle"><input type="checkbox" id="pStub"><span>Keeps her shares in a fading newspaper, out of loyalty, forever</span></label>
       <div class="verdict" id="pVerdict" aria-live="polite"></div>
     </div>
-    <p class="fineprint">The market here is invented: thirty years of returns with three crashes, averaging <span id="pAvg"></span> a year. Edith will owe tax when she finally sells. Until then, all of her money keeps working, which is most of her advantage.</p>
+    <div class="notes">
+      <p class="eyebrow">Field notes</p>
+      <ol id="pNotes"></ol>
+    </div>
+    <p class="fineprint">Everything here is invented: thirty years of market returns with three crashes, averaging <span id="pAvg"></span> a year. Each starts with $10,000. A fifth of Edith&rsquo;s money begins in the Daily Gazette, a newspaper losing 5% of its value every year. Edith will owe tax when she finally sells. Until then all of her money keeps working.</p>
+  </div>
+  <div class="finale wrap">
+    <p>Are you getting paid for being active,<br><em>or for being right?</em></p>
   </div>
   <div class="wrap deeper">
     <h2>Patience has conditions</h2>
     <details><summary>Why Rex feels smarter than Edith</summary><p>Every one of Rex&rsquo;s moves had a reason. Selling after a crash felt prudent. Taking a profit felt disciplined. Activity produces the sensation of control, and the bill arrives so slowly that nobody notices it.</p></details>
-    <details><summary>When doing nothing is the wrong answer</summary><p>Patience is a virtue only when applied to something good. Buffett held Berkshire&rsquo;s textile mills for twenty years and regretted it. Waiting improves a wonderful business and merely postpones the verdict on a poor one.</p></details>
+    <details><summary>Patience is not stubbornness</summary><p>Patience is a virtue only when applied to something good. Buffett held Berkshire&rsquo;s textile mills for twenty years and regretted it. Waiting improves a wonderful business and merely postpones the verdict on a poor one. The question is never only whether to hold. It is what you are holding.</p></details>
     <details><summary>How to make it easier</summary><p>Decide in calm weather what you will do in a storm, and write it down. Look at prices less often. Keep enough cash that you are never forced to sell. Most of patience is arranging not to be tested.</p></details>
   </div>
+  <div class="wrap" data-challenge="patience"></div>
   <div class="wrap" data-quote="motion"></div>
-  <nav class="next wrap"><a href="#/thinking"><span>Next lesson</span>Think More Clearly</a></nav>
+  <nav class="next wrap"><a href="#/thinking"><span>Stage 5</span>Think More Clearly</a></nav>
 </section>
 
 <!-- ===================== 05 THINKING ===================== -->
 <section class="view lesson" data-view="thinking" data-title="Think More Clearly" hidden>
   <header class="lesson-head wrap">
-    <p class="eyebrow">Lesson 05 &middot; Think More Clearly</p>
+    <p class="eyebrow">Stage 5 of 5 &middot; Think More Clearly</p>
     <h1>Learn to recognize the mistakes before you make them.</h1>
     <p class="lede">Charlie Munger collected the standard ways people fool themselves. Eight short situations follow. There is no score. Notice what your first instinct was.</p>
   </header>
@@ -281,6 +330,7 @@
     <div class="dots" id="chDots" aria-hidden="true"></div>
     <div id="chBody" aria-live="polite"></div>
   </div>
+  <div class="wrap" data-challenge="thinking"></div>
   <nav class="next wrap"><a href="#/library"><span>Keep going</span>The Wisdom Library</a></nav>
 </section>
 
@@ -289,10 +339,16 @@
   <header class="lesson-head wrap">
     <p class="eyebrow">The Archive</p>
     <h1>History, told for what it teaches.</h1>
-    <p class="lede">Nine moments. Each answers four questions: what happened, why it is interesting, what it teaches, and why it still matters.</p>
+    <p class="lede">Eleven chapters, about two minutes each. Every one ends with a question for you.</p>
   </header>
-  <div class="wrap"><ol class="timeline" id="timeline"></ol></div>
+  <nav class="rail" id="rail" aria-label="Jump to a year"></nav>
+  <div id="chapters"></div>
   <nav class="next wrap"><a href="#/lighter"><span>Next</span>The Mistake Museum</a></nav>
+</section>
+
+<!-- ===================== QUESTION ===================== -->
+<section class="view" data-view="question" data-title="A Question Worth Thinking About" hidden>
+  <div class="wrap" id="qwBody" aria-live="polite"></div>
 </section>
 
 <!-- ===================== LIBRARY ===================== -->
@@ -364,7 +420,7 @@
 <footer class="foot">
   <p class="foot-mark">The Long Game</p>
   <p>Think clearly. Recognize value. Let time work.</p>
-  <p class="foot-mem">In memory of Charles T. Munger, 1924 to 2023.</p>
+  <p class="foot-mem">In memory of Charles T. Munger, 1924 to 2023.<br>In gratitude to Warren E. Buffett, born 1930.</p>
   <p class="foot-small">An independent educational tribute. Not investment advice. <a href="#/about">About and sources</a></p>
 </footer>
 
