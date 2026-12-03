@@ -180,8 +180,9 @@ h3 { font-family: var(--serif); font-weight: 500; font-size: 21px; line-height: 
 /* ---------- Doors ---------- */
 .doors { display: grid; gap: 12px; padding-top: 12px; }
 .door { display: block; text-decoration: none; padding: 26px 22px; border-radius: var(--r); background: var(--paper-2); transition: transform 0.2s ease; }
-.door:nth-child(2) { background: var(--clay); color: var(--paper); }
-.door:nth-child(2) .eyebrow { color: var(--wheat-soft); }
+.door:nth-child(1) { background: var(--forest-deep); color: var(--paper); }
+.door:nth-child(3) { background: var(--clay); color: var(--paper); }
+.door:nth-child(1) .eyebrow, .door:nth-child(3) .eyebrow { color: var(--wheat-soft); }
 .door p:last-child { margin-top: 8px; font-size: 15px; opacity: 0.85; }
 .door:active { transform: scale(0.985); }
 .closing { padding-top: 88px; padding-bottom: 96px; text-align: center; }
@@ -596,13 +597,38 @@ details.more summary { font-size: 15px; min-height: 50px; color: var(--forest); 
   .part-head { padding-top: 96px; }
 }
 
+/* ================= The men first: portraits and essays ================= */
+.ch-fig.plain::after { display: none; }
+.person h2 { font-size: clamp(44px, 13vw, 76px); line-height: 1; margin: 4px 0 16px; }
+.habits { margin-top: 22px; border-top: 1px solid var(--line); }
+.habits li { padding: 13px 0; border-bottom: 1px solid var(--line); font-size: 16.5px; }
+.pairs { margin-top: 18px; }
+.pairs div { display: grid; grid-template-columns: 0.9fr 1fr 1fr; gap: 10px; padding: 13px 0; border-top: 1px solid var(--line); align-items: baseline; }
+.pairs span { font-size: 12.5px; color: var(--muted); }
+.pairs b { font-family: var(--serif); font-weight: 400; font-size: 17px; line-height: 1.25; }
+.pairs .head { border-top: 0; }
+.pairs .head b { font-family: var(--sans); font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600; color: var(--clay); }
+.essay { padding-top: 56px; }
+.essay h2 { margin-bottom: 16px; }
+.essay .qcard { margin-top: 26px; }
+.essay .aside { margin-bottom: 4px; }
+.after-q { margin-top: 22px; }
+.essay .text-link, .chapter .text-link { color: var(--forest); }
+.chapter.pad { padding-top: 40px; padding-bottom: 0; }
+.view.lesson .chapter { padding-bottom: 0; }
+.view.lesson .chapter h2 { margin: 6px 0 14px; }
+.view[data-view="men"] .band.paper2 { margin-top: 56px; }
+.qw .quiet { margin: -12px 0 20px; }
+.qw-read .model { margin: 4px 0 8px; }
+.qw-read .model p { color: inherit; padding: 0; }
+
 /* ---------- Larger screens ---------- */
 @media (min-width: 760px) {
   :root { --pad: 32px; }
   body { font-size: 18px; }
   .hero-text { padding-bottom: 80px; }
   .stat-pair { grid-template-columns: 1.4fr 1fr; align-items: end; }
-  .doors { grid-template-columns: repeat(2, 1fr); }
+  .doors { grid-template-columns: repeat(3, 1fr); max-width: 1040px; }
   .door { padding: 32px 26px; min-height: 200px; }
   .panel { padding: 32px 30px; }
   .snow { grid-template-columns: 1fr 1fr; gap: 32px; }

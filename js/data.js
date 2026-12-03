@@ -136,7 +136,7 @@ LG.quotes = [
     context: "Buffett offers it, with a wink, as the fourth law of motion Sir Isaac Newton failed to discover after losing money in the South Sea Bubble.",
     principle: "Every trade pays a toll. The owners of businesses, taken together, can earn no more than the businesses earn, minus the tolls.",
     today: "Add up what you paid last year in fees, commissions and taxes triggered by your own activity.",
-    link: { to: "patience", label: "Meet Edith and Rex" }
+    link: { to: "patience", label: "The idea: understanding patience" }
   },
   {
     id: "snowball", who: "Warren Buffett", year: 2008,
@@ -381,26 +381,6 @@ LG.museum = [
     lesson: "The mistakes that do not appear in the accounts are often the largest."
   }
 ];
-
-LG.fomo = {
-  items: [
-    "I heard about it from someone who has already made money on it.",
-    "The main thing I know about it is that the price has gone up.",
-    "I could not explain to a twelve year old how it earns money.",
-    "I feel I need to act today.",
-    "I have not asked what could go wrong.",
-    "I would rather not explain this decision to a skeptical friend."
-  ],
-  verdicts: [
-    { max: 0, title: "Clear skies", text: "No symptoms detected. Either you have done your homework or you are fibbing to a website." },
-    { max: 2, title: "A mild case", text: "Some excitement is in the room. Sleep on it. Good opportunities are rarely gone by morning." },
-    { max: 4, title: "Running a fever", text: "This reads more like fear of missing out than like analysis. Write down what the thing is worth and why. If the page stays blank, so should the order form." },
-    { max: 6, title: "Step away from the keyboard", text: "You are not making an investment. You are joining a crowd. Crowds are wonderful at concerts and expensive in markets." }
-  ]
-};
-
-/* ---------- The invented market used by the Patience Experiment ---------- */
-LG.market = [12, 9, -8, 21, 14, 6, -18, 27, 11, 8, 15, -4, 19, 10, 7, -33, 26, 15, 9, 13, 2, 18, -9, 22, 11, 6, 16, -12, 24, 10];
 
 /* ---------- Photographs (hotlinked from Wikimedia Commons) ---------- */
 LG.photos = {
@@ -718,45 +698,6 @@ LG.natureMore = [
   }
 ];
 
-/* ---------- The Corner Bakery (fictional). Figures in millions of dollars. ---------- */
-LG.bakery = {
-  name: "The Corner Bakery",
-  tag: "Fourteen neighborhood shops in one city. Founded 1962.",
-  asking: 140, cash: 7, reserve: 110,
-  years: ["Y1", "Y2", "Y3", "Y4", "Y5", "Y6", "Y7", "Y8"],
-  business: [
-    { q: "What does it sell?", a: "Bread, pastries and coffee. The sourdough recipe has not changed since 1962." },
-    { q: "Who are its customers?", a: "People who live within a ten minute walk. Half of them come in at least three times a week." },
-    { q: "How does it make money?", a: "The average visit is $9 and costs about $7.20 to serve, rent and wages included. Multiply the difference by 5.3 million visits a year." },
-    { q: "What makes them return?", a: "Habit, mostly. It is on the way to work, the staff know their order, and the bread is better than the supermarket's." }
-  ],
-  metrics: [
-    { k: "Sales", unit: "M", data: [34, 36, 38, 40, 42, 44, 46, 48], now: "$48 million", note: "Sales have risen about 5% a year. Half came from new shops, half from gentle price increases." },
-    { k: "Operating profit", unit: "M", data: [6.1, 6.6, 7.1, 7.6, 8.1, 8.6, 9.1, 9.6], now: "$9.6 million", note: "About 20 cents of every sales dollar is left after ingredients, wages and rent. For a food business, that is unusually good." },
-    { k: "Net income", unit: "M", data: [4.6, 5.0, 5.3, 5.7, 6.1, 6.5, 6.8, 7.2], now: "$7.2 million", note: "What remains after interest and tax. Steady, with no bad years." },
-    { k: "Owner cash", unit: "M", data: [4.4, 4.8, 5.1, 5.5, 5.9, 6.3, 6.6, 7.0], now: "$7 million", note: "Profit on paper and cash in hand often differ. Here they nearly match, because ovens last a long time. This is the number an owner can actually spend." },
-    { k: "Debt", unit: "M", data: [6, 5, 4, 3, 2, 1, 0, 0], now: "None", note: "It borrowed to open shops years ago and repaid every dollar from its own earnings." },
-    { k: "Return on capital", unit: "%", data: [24, 25, 25, 26, 27, 27, 28, 28], now: "28%", note: "For every $100 tied up in ovens, shops and flour, the bakery earns about $28 a year. Most businesses are pleased with $10." }
-  ],
-  moat: [
-    { k: "Brand loyalty", level: 3, a: "Three generations of the same families. Regulars can pick its loaf in a blind tasting." },
-    { k: "Pricing power", level: 2, a: "It raises prices 2 or 3% a year without complaint. A 10% jump would send people to the supermarket." },
-    { k: "Economies of scale", level: 1, a: "One central kitchen serves all fourteen shops, which helps. A national chain still buys flour far more cheaply." },
-    { k: "Switching costs", level: 0, a: "None. Changing bakeries costs a customer nothing but a slightly longer walk." },
-    { k: "A defensible position", level: 2, a: "Its shops hold the best corners in their neighborhoods. A new rival would have to settle for second best." }
-  ],
-  levels: ["None", "Slight", "Some", "Strong"],
-  threat: "One thing to note: a national coffee chain has opened near three of the fourteen shops. Sales at those three have stopped growing.",
-  moatVerdict: "A real moat, but a local one: narrow, and well kept.",
-  management: [
-    { q: "Who runs it?", a: "The founder's granddaughter, now in her eleventh year. She owns 30% of the company and pays herself a modest salary." },
-    { q: "What happens to the cash?", a: "She opens about one shop a year, and only when a great corner comes free. Everything else is paid out to the owners." },
-    { q: "Does it need heavy investment to grow?", a: "No. A new shop costs about $900,000 and earns that back in under four years." },
-    { q: "Is she thinking long term?", a: "She turned down an offer to franchise nationally. Some call that timid. Others note that the bakery has never had a losing year." }
-  ],
-  further: "You ask for the lease schedule. Five of the fourteen leases expire within three years, and rents in those neighborhoods have risen sharply. Nothing alarming. One more reason not to pay for perfection."
-};
-
 /* ---------- A Question Worth Thinking About ---------- */
 LG.questions = [
   {
@@ -830,7 +771,7 @@ LG.questions = [
     ],
     principle: "Inaction is a position. Hold it on purpose or not at all.",
     deeper: "Patience means waiting on something good. Stubbornness means waiting on something bad. From the outside they look the same, so check which one you are doing.",
-    link: { to: "patience", label: "Meet Edith and Rex" }
+    link: { to: "patience", label: "The idea: understanding patience" }
   },
   {
     id: "wrong", q: "When you are certain you are right, how would you find out if you were wrong?",
